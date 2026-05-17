@@ -1,0 +1,48 @@
+package com.megacrit.cardcrawl.cards;
+
+public class CardModUNUSED {
+   public String key;
+   private CardModUNUSED.EffectType type;
+   public CardModUNUSED.DurationType dur;
+   private int amount;
+   private boolean applied = false;
+
+   public CardModUNUSED(CardModUNUSED.EffectType type, CardModUNUSED.DurationType dur, int amount, String key) {
+      this.type = type;
+      this.dur = dur;
+      this.amount = amount;
+      this.key = key;
+   }
+
+   public void apply(AbstractCard card) {
+      if (!this.applied) {
+         this.applied = true;
+         switch (this.type) {
+            case DAMAGE:
+               card.damage = card.damage + this.amount;
+         }
+      }
+   }
+
+   public int applyDamageMod(int baseDamage) {
+      return baseDamage + this.amount;
+   }
+
+   public void unapply(AbstractCard card) {
+      switch (this.type) {
+         case DAMAGE:
+            card.damage = card.damage - this.amount;
+      }
+   }
+
+   public enum DurationType {
+      ONE_TURN,
+      COMBAT,
+      ATTACKS_PLAYED,
+      CARDS_PLAYED;
+   }
+
+   public enum EffectType {
+      DAMAGE;
+   }
+}
